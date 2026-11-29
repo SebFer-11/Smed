@@ -1,5 +1,3 @@
-
-import { validarDNI } from '../../tests/Feature/validaciones';
 document.addEventListener("DOMContentLoaded", () => {
     // ==========================================
     // 1. REFERENCIAS AL DOM
