@@ -5,8 +5,8 @@ export const options = {
   scenarios: {
     carga_concurrente: {
       executor: 'per-vu-iterations',
-      vus: 5,          // 5 usuarios virtuales concurrentes
-      iterations: 2,   // 2 iteraciones por usuario
+      vus: 200,          // 20 usuarios virtuales concurrentes
+      iterations: 100,   // 10 iteraciones por usuario
       maxDuration: '30s',
     },
   },
@@ -28,7 +28,7 @@ const headers = {
 export default function () {
   // 1. Consulta de paciente por DNI (RF-02)
   const resPaciente = http.get(
-    `${SUPABASE_URL}/pacientes?select=*&dni=eq.12345678`,
+    `${SUPABASE_URL}/pacientes?select=*&dni=eq.45678912`,
     { headers }
   );
 
