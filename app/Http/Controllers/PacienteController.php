@@ -39,8 +39,24 @@ class PacienteController extends Controller
             'sis_estado' => ($validated['seguro'] ?? '') === 'si' ? 'ACTIVO' : null,
         ]);
 
+        
+
         $paciente = DB::table('pacientes')->where('id', $id)->first();
 
         return response()->json($paciente, 201);
+    }
+
+
+    public function show(string $dni)
+    {
+        $paciente = DB::table('pacientes')->where('dni', $dni)->first();
+
+        if (!$paciente) {
+            return response()->json([
+                'message' => 'No se encontró ningún paciente registrado con ese DNI.'
+            ], 404);
+        }
+
+        return response()->json($paciente, 200);
     }
 }
